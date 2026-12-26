@@ -32,21 +32,21 @@ nằm trong phần cuối file và được chuẩn hóa chi tiết tại `MERGE
 - `CONFIRMED` IMU là BNO055 và yêu cầu giao tiếp UART.
 - `CONFIRMED` Production đã được đưa về baseline sạch: firmware Mega không cấu
   hình I/O; ROS 2 chỉ có node/launch skeleton và chưa có protocol điều khiển.
-- `TEST_ONLY` Mega hiện có thể đang chạy sketch `arduino_mega_driver_test`, tự
+- `TEST_ONLY` Mega hiện có thể đang chạy sketch `tests/arduino_mega_driver_test`, tự
   ramp D9 1 kHz từ 0 lên 50% khoảng 5 giây rồi giữ liên tục sau reset.
-- `TESTING` `arduino_mega_four_motor_test` đang ở cấu hình chẩn đoán D9-only:
+- `TESTING` `tests/arduino_mega_four_motor_test` đang ở cấu hình chẩn đoán D9-only:
   D9 nối `P` của một ZS-X11H và tự chạy 52% sau reset; D5/D6/D7/D8 LOW,
   BRAKE/STOP không nối.
 - `CONFIRMED` D9 phát PWM và đồng hồ đo khoảng 3,7 V ở duty 80%. Trong phép thử
   từng chân ở duty 40%, D2–D5, D7 và D9–D13 hoạt động; D6 và D8 không hoạt động
   dưới cùng điều kiện thử nên được đánh dấu không sử dụng cho motor.
-- `TEST_ONLY` `arduino_mega_pwm_pin_test` dùng chọn từng D2–D13 ở duty 40%, boot
+- `TEST_ONLY` `tests/arduino_mega_pwm_pin_test` dùng chọn từng D2–D13 ở duty 40%, boot
   tất cả LOW và tự STOP sau 10 giây để chọn chân thay thế D6 và D8.
-- `TESTING` `arduino_mega_front_steering_test` thử riêng servo lái cầu trước:
+- `TESTING` `tests/arduino_mega_front_steering_test` thử riêng servo lái cầu trước:
   RPWM D44, LPWM D45, R_EN D34, L_EN D35, encoder C1/C2 tại D20/D21. Firmware
   boot STOP, cho phép duty tới 100% và chạy theo thời gian hoặc số xung encoder;
   R_IS/L_IS chưa nối nên chưa đo dòng. STEP không có timeout khi encoder mất xung.
-- `TESTING` `arduino_mega_three_motor_test` thử đồng thời ba ZS-X11H đỏ bằng
+- `TESTING` `tests/arduino_mega_three_motor_test` thử đồng thời ba ZS-X11H đỏ bằng
   PWM 1 kHz tại D5/D2/D3 và đọc speed pulse `S/SC` tại A8/A11/A14. Firmware boot
   STOP, giới hạn 50% và watchdog 10 giây; mới build/test code, chưa có bằng chứng
   chạy phần cứng.
@@ -190,7 +190,7 @@ Thông tin đọc trực tiếp từ ảnh người dùng cung cấp tại
   Không nối `5V`, `DIR` hoặc `BRAKE` trong bước test này. D9 được chọn vì đã có
   bằng chứng output hoạt động trong phép thử từng chân; đây là `TEST_ONLY`, chưa
   phải cấu hình production.
-- `TESTING` `arduino_mega_yellow_driver_test` đã có firmware/terminal riêng cho
+- `TESTING` `tests/arduino_mega_yellow_driver_test` đã có firmware/terminal riêng cho
   D9, boot LOW và không tự chạy; mới build/test code, chưa có bằng chứng motor vàng
   hoạt động.
 
@@ -287,7 +287,7 @@ kiểu phản hồi khi thiết kế production; không nối đồng thời hai
 một GPIO. D3 hiện là PWM M3; D9 dành cho test PWM driver vàng.
 
 Driver vàng hiện chỉ có pin map PWM `TEST_ONLY` riêng ở D9; chưa có firmware
-điều khiển nó trong `arduino_mega_three_motor_test` và chưa có bằng chứng chạy.
+điều khiển nó trong `tests/arduino_mega_three_motor_test` và chưa có bằng chứng chạy.
 
 `BRAKE` và `STOP` phải khởi tạo về mức không kích hoạt sau khi polarity thực tế
 được đo. Trước đó để hở theo hướng dẫn board; không dựa vào tên pin để đoán mức.

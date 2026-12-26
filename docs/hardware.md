@@ -31,7 +31,7 @@ rỗng; protocol chỉ được thiết kế sau khi API các module cấp thấ
 
 ## Lưu ý firmware test
 
-Firmware cô lập `arduino_mega_driver_test/` dùng D9, PWM 1 kHz và hiện tự ramp
+Firmware cô lập `tests/arduino_mega_driver_test/` dùng D9, PWM 1 kHz và hiện tự ramp
 0–50% sau reset rồi giữ liên tục. Đây là hành vi `TEST_ONLY`, không phải pin map
 hay chính sách boot của firmware xe chính.
 

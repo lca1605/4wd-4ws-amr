@@ -23,9 +23,9 @@ mạch lọc RC và có thể cần mạch đổi mức/đệm theo datasheet dr
 ## Build và nạp
 
 ```bash
-cmake -S arduino_mega_driver_test -B arduino_mega_driver_test/build
-cmake --build arduino_mega_driver_test/build --target driver_test_compile
-cmake --build arduino_mega_driver_test/build --target driver_test_upload
+cmake -S tests/arduino_mega_driver_test -B tests/arduino_mega_driver_test/build
+cmake --build tests/arduino_mega_driver_test/build --target driver_test_compile
+cmake --build tests/arduino_mega_driver_test/build --target driver_test_upload
 ```
 
 Giao thức USB serial 115200 baud: `RUN,<duty_permille>,<duration_ms>`, `STOP`,

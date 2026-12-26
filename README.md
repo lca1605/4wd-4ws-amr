@@ -48,13 +48,14 @@ Thông số, pin map đề xuất, mức độ xác nhận và các rủi ro cò
 .
 ├── arduino_mega_firmware/             # Firmware production skeleton
 ├── ros2_pc/                            # ROS 2 Jazzy production skeleton
-├── arduino_mega_driver_test/           # Test một PWM driver trên D9
-├── arduino_mega_pwm_pin_test/          # Kiểm tra từng chân PWM Mega
-├── arduino_mega_three_motor_test/      # Test ba driver ZS-X11H đỏ
-├── arduino_mega_yellow_driver_test/    # Test riêng driver vàng
-├── arduino_mega_four_motor_test/       # Project chẩn đoán cũ, hiện D9-only
-├── arduino_mega_front_steering_test/   # Test servo lái cầu trước
-├── arduino_mega_tests/                 # Host tests dùng chung hiện có
+├── tests/                              # Toàn bộ firmware và host test độc lập
+│   ├── arduino_mega_driver_test/       # Test một PWM driver trên D9
+│   ├── arduino_mega_pwm_pin_test/      # Kiểm tra từng chân PWM Mega
+│   ├── arduino_mega_three_motor_test/  # Test ba driver ZS-X11H đỏ
+│   ├── arduino_mega_yellow_driver_test/ # Test riêng driver vàng
+│   ├── arduino_mega_four_motor_test/   # Project chẩn đoán cũ, hiện D9-only
+│   ├── arduino_mega_front_steering_test/ # Test servo lái cầu trước
+│   └── arduino_mega_tests/             # Host tests dùng chung hiện có
 ├── scripts/                            # Terminal, compile và upload test
 ├── docs/                               # Tài liệu kết nối phần cứng
 ├── SYSTEM_CONTEXT.md                   # Nguồn ngữ cảnh phần cứng trung tâm
@@ -108,14 +109,15 @@ Mỗi project test có README, pin map, protocol terminal và checklist an toàn
 Ví dụ build test ba driver đỏ:
 
 ```bash
-cmake -S arduino_mega_three_motor_test -B arduino_mega_three_motor_test/build
-cmake --build arduino_mega_three_motor_test/build --target three_motor_test_host_tests
-ctest --test-dir arduino_mega_three_motor_test/build --output-on-failure
-cmake --build arduino_mega_three_motor_test/build --target three_motor_test_compile
+cmake -S tests/arduino_mega_three_motor_test -B tests/arduino_mega_three_motor_test/build
+cmake --build tests/arduino_mega_three_motor_test/build --target three_motor_test_host_tests
+ctest --test-dir tests/arduino_mega_three_motor_test/build --output-on-failure
+cmake --build tests/arduino_mega_three_motor_test/build --target three_motor_test_compile
 ```
 
-Các script trong [scripts](scripts/README.md) có thể compile và upload firmware
-test tương ứng. Chỉ chạy chúng sau khi đã đọc README của đúng project test.
+Danh mục test nằm tại [tests](tests/README.md). Các script trong
+[scripts](scripts/README.md) có thể compile và upload firmware test tương ứng.
+Chỉ chạy chúng sau khi đã đọc README của đúng project test.
 
 ## Quy trình tích hợp
 

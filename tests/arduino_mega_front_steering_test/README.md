@@ -50,10 +50,10 @@ nhận `encoder_count` thay đổi đúng khi quay trục.
 ## Build và test
 
 ```bash
-cmake -S arduino_mega_front_steering_test -B arduino_mega_front_steering_test/build
-cmake --build arduino_mega_front_steering_test/build --target front_steering_test_host_tests
-ctest --test-dir arduino_mega_front_steering_test/build --output-on-failure
-cmake --build arduino_mega_front_steering_test/build --target front_steering_test_compile
+cmake -S tests/arduino_mega_front_steering_test -B tests/arduino_mega_front_steering_test/build
+cmake --build tests/arduino_mega_front_steering_test/build --target front_steering_test_host_tests
+ctest --test-dir tests/arduino_mega_front_steering_test/build --output-on-failure
+cmake --build tests/arduino_mega_front_steering_test/build --target front_steering_test_compile
 ```
 
 Chỉ upload sau khi xác nhận đúng Mega/cổng, cầu trước kê tự do, có giới hạn cơ

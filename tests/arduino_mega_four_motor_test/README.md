@@ -75,16 +75,16 @@ D9 vẫn tự chạy; phải cắt nguồn động lực hoặc mở terminal g�
 ## Build và host test
 
 ```bash
-cmake -S arduino_mega_four_motor_test -B arduino_mega_four_motor_test/build
-cmake --build arduino_mega_four_motor_test/build --target four_motor_test_host_tests
-ctest --test-dir arduino_mega_four_motor_test/build --output-on-failure
-cmake --build arduino_mega_four_motor_test/build --target four_motor_test_compile
+cmake -S tests/arduino_mega_four_motor_test -B tests/arduino_mega_four_motor_test/build
+cmake --build tests/arduino_mega_four_motor_test/build --target four_motor_test_host_tests
+ctest --test-dir tests/arduino_mega_four_motor_test/build --output-on-failure
+cmake --build tests/arduino_mega_four_motor_test/build --target four_motor_test_compile
 ```
 
 Target upload chỉ dùng sau khi người dùng xác nhận phần cứng và cổng:
 
 ```bash
-cmake --build arduino_mega_four_motor_test/build --target four_motor_test_upload
+cmake --build tests/arduino_mega_four_motor_test/build --target four_motor_test_upload
 ```
 
 Terminal tương tác:

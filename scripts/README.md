@@ -5,13 +5,13 @@ mở USB Serial:
 
 | Script | Firmware được nạp |
 |---|---|
-| `d9_pwm_terminal.sh` | `arduino_mega_four_motor_test` |
-| `four_motor_test_terminal.sh` | `arduino_mega_four_motor_test` |
-| `driver_test_terminal.sh` | `arduino_mega_driver_test` |
-| `pwm_pin_test_terminal.sh` | `arduino_mega_pwm_pin_test` |
-| `front_steering_test_terminal.sh` | `arduino_mega_front_steering_test` |
-| `three_motor_test_terminal.sh` | `arduino_mega_three_motor_test` |
-| `yellow_driver_test_terminal.sh` | `arduino_mega_yellow_driver_test` |
+| `d9_pwm_terminal.sh` | `tests/arduino_mega_four_motor_test` |
+| `four_motor_test_terminal.sh` | `tests/arduino_mega_four_motor_test` |
+| `driver_test_terminal.sh` | `tests/arduino_mega_driver_test` |
+| `pwm_pin_test_terminal.sh` | `tests/arduino_mega_pwm_pin_test` |
+| `front_steering_test_terminal.sh` | `tests/arduino_mega_front_steering_test` |
+| `three_motor_test_terminal.sh` | `tests/arduino_mega_three_motor_test` |
+| `yellow_driver_test_terminal.sh` | `tests/arduino_mega_yellow_driver_test` |
 
 Chỉ định cổng bằng `ARDUINO_PORT=/dev/ttyACM0` hoặc đường dẫn `/dev/serial/by-id`.
 Để mở terminal mà không nạp lại, dùng `SKIP_FIRMWARE_UPLOAD=1`; tùy chọn này có

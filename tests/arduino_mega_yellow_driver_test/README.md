@@ -15,10 +15,10 @@ Firmware boot ở PWM LOW, không tự chạy; PWM D9 là 1 kHz, giới hạn 50
 10 giây. Lệnh `STATUS`/`KEEPALIVE` gia hạn watchdog.
 
 ```bash
-cmake -S arduino_mega_yellow_driver_test -B arduino_mega_yellow_driver_test/build
-cmake --build arduino_mega_yellow_driver_test/build --target yellow_driver_test_host_tests
-ctest --test-dir arduino_mega_yellow_driver_test/build --output-on-failure
-cmake --build arduino_mega_yellow_driver_test/build --target yellow_driver_test_compile
+cmake -S tests/arduino_mega_yellow_driver_test -B tests/arduino_mega_yellow_driver_test/build
+cmake --build tests/arduino_mega_yellow_driver_test/build --target yellow_driver_test_host_tests
+ctest --test-dir tests/arduino_mega_yellow_driver_test/build --output-on-failure
+cmake --build tests/arduino_mega_yellow_driver_test/build --target yellow_driver_test_compile
 ```
 
 Sau khi xác nhận đúng Mega, cổng và xe kê chắc:

@@ -7,7 +7,7 @@ uploadTestFirmware()
   local projectName="$2"
   local uploadTarget="$3"
   local serialPort="$4"
-  local projectDir="${repoRoot}/${projectName}"
+  local projectDir="${repoRoot}/tests/${projectName}"
   local buildDir="${projectDir}/build"
 
   if [[ "${SKIP_FIRMWARE_UPLOAD:-0}" == "1" ]]; then

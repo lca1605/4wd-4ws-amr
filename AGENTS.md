@@ -11,15 +11,16 @@ Repository gồm hai production target phối hợp:
 - `arduino_mega_firmware/`: Arduino Mega 2560, hiện là skeleton không điều khiển I/O.
 - `ros2_pc/`: ROS 2 Jazzy trên PC, hiện là skeleton node/launch không có protocol.
 
-`arduino_mega_driver_test/` và `arduino_mega_four_motor_test/` là firmware test
+Mọi project test nằm dưới `tests/`. `tests/arduino_mega_driver_test/` và
+`tests/arduino_mega_four_motor_test/` là firmware test
 độc lập, không phải production. “Bốn motor” là bốn motor BLDC truyền động, mỗi
 bánh xe một motor; chúng tách biệt với hai servo lái cầu trước/sau dùng
 JGB37-520 + HW-039/IBT-2. Test bốn motor hiện ở chế độ chẩn đoán D9-only:
 D9 tự phát 52% sau reset, D5/D6/D7/D8 giữ LOW và BRAKE/STOP high-impedance.
-`arduino_mega_pwm_pin_test/` chọn từng chân PWM D2–D13 ở 40%, boot LOW và timeout
+`tests/arduino_mega_pwm_pin_test/` chọn từng chân PWM D2–D13 ở 40%, boot LOW và timeout
 10 giây; D0/D1 bị loại vì là USB Serial. Kết quả thực tế: D2–D5, D7 và D9–D13
 hoạt động; D6 và D8 không phát output.
-`arduino_mega_three_motor_test/` là test độc lập cho ba ZS-X11H đỏ: PWM 1 kHz
+`tests/arduino_mega_three_motor_test/` là test độc lập cho ba ZS-X11H đỏ: PWM 1 kHz
 D5/D2/D3 dùng chung duty, speed pulse S đọc tại A8/A11/A14, boot STOP, duty tối
 đa 50% và watchdog 10 giây. Đặc tính điện chân S chưa được datasheet công bố nên
 phải đo S-G không vượt 5 V trước khi nối Mega.
@@ -29,7 +30,7 @@ M3 tạm đổi từ D7 sang D3 sau quan sát D7 kích ngắn lúc reset; mọi 
 pull-down phần cứng vì firmware không kiểm soát I/O trong bootloader.
 Driver vàng có pin map PWM thử riêng `P→D9`, `G→GND Mega`; chưa nối 5V/DIR/BRAKE
 và chưa được thêm vào firmware test ba motor.
-`arduino_mega_yellow_driver_test/` là test riêng cho board vàng: D9 PWM 1 kHz,
+`tests/arduino_mega_yellow_driver_test/` là test riêng cho board vàng: D9 PWM 1 kHz,
 boot LOW, không tự chạy, duty tối đa 50% và watchdog 10 giây.
 Pin map bốn driver đề xuất: PWM D5/D2/D3/D9; DIR D22/D23/D24/D25; BRAKE
 D26/D27/D28/D29; STOP D30/D31/D32/không có trên board vàng. UART1 D18/D19 và
@@ -74,42 +75,42 @@ ROS 2:
 
 Test:
 
-- `arduino_mega_driver_test/`: test PWM D9 1 kHz, tự ramp 0–50% khoảng 5 giây rồi giữ.
-- `arduino_mega_four_motor_test/`: hiện test D9-only tự chạy 52% sau reset;
+- `tests/arduino_mega_driver_test/`: test PWM D9 1 kHz, tự ramp 0–50% khoảng 5 giây rồi giữ.
+- `tests/arduino_mega_four_motor_test/`: hiện test D9-only tự chạy 52% sau reset;
   D5/D6/D7/D8 luôn LOW và chưa phải bằng chứng test đủ bốn motor.
-- `arduino_mega_tests/`: hiện chỉ kiểm thử logic của firmware driver test.
-- `arduino_mega_pwm_pin_test/`: test từng chân D2–D13 ở 40%, mỗi lần một chân;
+- `tests/arduino_mega_tests/`: hiện chỉ kiểm thử logic của firmware driver test.
+- `tests/arduino_mega_pwm_pin_test/`: test từng chân D2–D13 ở 40%, mỗi lần một chân;
   D6 và D8 đã được loại khỏi lựa chọn điều khiển motor.
-- `arduino_mega_front_steering_test/`: test độc lập servo lái cầu trước qua
+- `tests/arduino_mega_front_steering_test/`: test độc lập servo lái cầu trước qua
   HW-039; boot STOP, duty tới 100%, hỗ trợ chạy theo thời gian hoặc số xung
   encoder. Encoder C1/C2 dùng D20/D21; R_IS/L_IS hiện chưa nối. Lệnh STEP không
   có timeout nếu encoder mất xung.
-- `arduino_mega_three_motor_test/`: test ba driver đỏ, chưa upload/chạy phần cứng;
+- `tests/arduino_mega_three_motor_test/`: test ba driver đỏ, chưa upload/chạy phần cứng;
   không dùng DIR/BRAKE/STOP và không đọc trực tiếp Ha/Hb/Hc.
 
 ## Lệnh kiểm tra chuẩn
 
 ```bash
 cd /home/lecongcomputer/ARM_Car
-cmake -S arduino_mega_tests -B arduino_mega_tests/build
-cmake --build arduino_mega_tests/build
-ctest --test-dir arduino_mega_tests/build --output-on-failure
+cmake -S tests/arduino_mega_tests -B tests/arduino_mega_tests/build
+cmake --build tests/arduino_mega_tests/build
+ctest --test-dir tests/arduino_mega_tests/build --output-on-failure
 
 cmake -S arduino_mega_firmware -B arduino_mega_firmware/build
 cmake --build arduino_mega_firmware/build --target mega_compile
 
-cmake -S arduino_mega_driver_test -B arduino_mega_driver_test/build
-cmake --build arduino_mega_driver_test/build --target driver_test_compile
+cmake -S tests/arduino_mega_driver_test -B tests/arduino_mega_driver_test/build
+cmake --build tests/arduino_mega_driver_test/build --target driver_test_compile
 
-cmake -S arduino_mega_four_motor_test -B arduino_mega_four_motor_test/build
-cmake --build arduino_mega_four_motor_test/build --target four_motor_test_host_tests
-ctest --test-dir arduino_mega_four_motor_test/build --output-on-failure
-cmake --build arduino_mega_four_motor_test/build --target four_motor_test_compile
+cmake -S tests/arduino_mega_four_motor_test -B tests/arduino_mega_four_motor_test/build
+cmake --build tests/arduino_mega_four_motor_test/build --target four_motor_test_host_tests
+ctest --test-dir tests/arduino_mega_four_motor_test/build --output-on-failure
+cmake --build tests/arduino_mega_four_motor_test/build --target four_motor_test_compile
 
-cmake -S arduino_mega_three_motor_test -B arduino_mega_three_motor_test/build
-cmake --build arduino_mega_three_motor_test/build --target three_motor_test_host_tests
-ctest --test-dir arduino_mega_three_motor_test/build --output-on-failure
-cmake --build arduino_mega_three_motor_test/build --target three_motor_test_compile
+cmake -S tests/arduino_mega_three_motor_test -B tests/arduino_mega_three_motor_test/build
+cmake --build tests/arduino_mega_three_motor_test/build --target three_motor_test_host_tests
+ctest --test-dir tests/arduino_mega_three_motor_test/build --output-on-failure
+cmake --build tests/arduino_mega_three_motor_test/build --target three_motor_test_compile
 ```
 
 ```bash

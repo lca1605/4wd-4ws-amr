@@ -23,16 +23,16 @@ sau khi D6 được xác nhận không phát output trong thử nghiệm thực 
 Build/test:
 
 ```bash
-cmake -S arduino_mega_pwm_pin_test -B arduino_mega_pwm_pin_test/build
-cmake --build arduino_mega_pwm_pin_test/build --target pwm_pin_test_host_tests
-ctest --test-dir arduino_mega_pwm_pin_test/build --output-on-failure
-cmake --build arduino_mega_pwm_pin_test/build --target pwm_pin_test_compile
+cmake -S tests/arduino_mega_pwm_pin_test -B tests/arduino_mega_pwm_pin_test/build
+cmake --build tests/arduino_mega_pwm_pin_test/build --target pwm_pin_test_host_tests
+ctest --test-dir tests/arduino_mega_pwm_pin_test/build --output-on-failure
+cmake --build tests/arduino_mega_pwm_pin_test/build --target pwm_pin_test_compile
 ```
 
 Sau khi đã xác nhận đúng Mega/cổng và kê xe chắc chắn:
 
 ```bash
-cmake --build arduino_mega_pwm_pin_test/build --target pwm_pin_test_upload
+cmake --build tests/arduino_mega_pwm_pin_test/build --target pwm_pin_test_upload
 ./scripts/pwm_pin_test_terminal.sh
 ```
 

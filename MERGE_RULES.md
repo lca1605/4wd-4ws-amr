@@ -10,8 +10,9 @@ an toàn và không chứa code thử nghiệm hoặc API chưa được chốt.
 - **Production**: chỉ chứa module đã vượt đủ cổng tích hợp. Không copy nguyên
   sketch test vào production; phải rút ra logic, cấu hình và API tối thiểu.
 
-`arduino_mega_driver_test/` hiện là test độc lập. `arduino_mega_firmware/` và
-`ros2_pc/src/` là production.
+Toàn bộ test độc lập nằm dưới `tests/`; ví dụ
+`tests/arduino_mega_driver_test/`. `arduino_mega_firmware/` và `ros2_pc/src/`
+là production. Không đặt firmware test mới ở root repository.
 
 ## Cổng merge bắt buộc
 

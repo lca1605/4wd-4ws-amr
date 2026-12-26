@@ -58,10 +58,10 @@ watchdog, tổng số xung S, tần số xung gần nhất và mức logic của
 ## Build và test
 
 ```bash
-cmake -S arduino_mega_three_motor_test -B arduino_mega_three_motor_test/build
-cmake --build arduino_mega_three_motor_test/build --target three_motor_test_host_tests
-ctest --test-dir arduino_mega_three_motor_test/build --output-on-failure
-cmake --build arduino_mega_three_motor_test/build --target three_motor_test_compile
+cmake -S tests/arduino_mega_three_motor_test -B tests/arduino_mega_three_motor_test/build
+cmake --build tests/arduino_mega_three_motor_test/build --target three_motor_test_host_tests
+ctest --test-dir tests/arduino_mega_three_motor_test/build --output-on-failure
+cmake --build tests/arduino_mega_three_motor_test/build --target three_motor_test_compile
 ```
 
 Không upload chỉ để kiểm tra code. Khi đã xác nhận đúng Mega/cổng, đo mức `S`, kê

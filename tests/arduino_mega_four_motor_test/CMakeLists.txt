@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.20)
 project(arm_car_mega_four_motor_test LANGUAGES CXX)
 
 find_program(ARDUINO_CLI_EXECUTABLE arduino-cli
-  HINTS "${CMAKE_CURRENT_SOURCE_DIR}/../.tools/bin"
+  HINTS "${CMAKE_CURRENT_SOURCE_DIR}/../../.tools/bin"
   REQUIRED
 )
 
@@ -10,9 +10,9 @@ set(ARDUINO_FQBN "arduino:avr:mega" CACHE STRING "FQBN của board Arduino")
 set(ARDUINO_PORT "/dev/ttyACM0" CACHE STRING "Cổng serial dùng để nạp firmware")
 set(ARDUINO_BUILD_DIR "${CMAKE_BINARY_DIR}/arduino-build")
 set(ARDUINO_SKETCH_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-set(ARDUINO_CLI_CONFIG_FILE "${CMAKE_CURRENT_SOURCE_DIR}/../.tools/arduino-cli-config.yaml"
+set(ARDUINO_CLI_CONFIG_FILE "${CMAKE_CURRENT_SOURCE_DIR}/../../.tools/arduino-cli-config.yaml"
   CACHE FILEPATH "Tệp cấu hình Arduino CLI cục bộ")
-set(ARDUINO_CLI_CACHE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../.tools/arduino-cli/cache"
+set(ARDUINO_CLI_CACHE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../.tools/arduino-cli/cache"
   CACHE PATH "Cache Arduino CLI cục bộ")
 
 add_custom_target(four_motor_test_compile
